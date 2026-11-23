@@ -44,7 +44,7 @@ window.SITE = {
     { day: 3, item: "Wing Night", price: "$0.60 wings", note: "Dine-In Only" },
     { day: 4, item: "Pizza & Stromboli Night", price: "", note: "4 – 7 pm, until sold out" },
     { day: 5, item: "Dinner Special", price: "$14.00", note: "Teriyaki Swordfish Dinner w/ Mashed Potatoes, Mixed Veggie, & Salad" },
-    { day: 6, item: "Dinner Special", price: "$20.00", note: "Half Rack BBQ Rib Dinner w/ Mac and Cheese, Corn, & Salad" }
+    { day: 6, item: "Dinner Special", price: "$18.00", note: "Half Rack BBQ Rib Dinner w/ Mac and Cheese, Corn, & Salad" }
   ],
 
   // Menu sections. Items look like:
