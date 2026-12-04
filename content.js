@@ -166,7 +166,11 @@ window.SITE = {
     { date: "2026-12-24",
       title: "Post Closes @ 6PM",
       image: "images/post-closes-6pm-2026-12-04.jpg",
-      body: "Post will be Closing @ 6PM" }
+      body: "Post will be Closing @ 6PM" },
+    { date: "2026-12-25",
+      title: "Post Will Be Closed",
+      image: "images/post-will-be-closed-2026-12-04.jpg",
+      body: "Post will be Closed for Christmas! Merry Christmas to All!! Happy Holidays!!" }
   ],
 
   // Recurring meetings. week = which Tuesday etc. of the month (1-4), weekday 0-6.
