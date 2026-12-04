@@ -170,7 +170,12 @@ window.SITE = {
     { date: "2026-12-25",
       title: "Post Will Be Closed",
       image: "images/post-will-be-closed-2026-12-04.jpg",
-      body: "Post will be Closed for Christmas! Merry Christmas to All!! Happy Holidays!!" }
+      body: "Post will be Closed for Christmas! Merry Christmas to All!! Happy Holidays!!" },
+    { date: "2026-12-31",
+      time: "6:00 PM",
+      title: "The Light of Day & New Year's Eve Party",
+      image: "images/the-light-of-day-new-year-s-eve-party-2026-12-04.jpg",
+      body: "The Light of Day Band is a high-energy funk, R&B, soul, jazz, reggae, and Top 40 band based in the Cleveland and Northeast Ohio area.\nCome see Light of Day and Celebrate the New Year with Us at the Post!" }
   ],
 
   // Recurring meetings. week = which Tuesday etc. of the month (1-4), weekday 0-6.
