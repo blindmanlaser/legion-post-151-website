@@ -147,7 +147,7 @@ window.SITE = {
       image: "images/classic-catz-8-2026-12-04.jpg",
       body: "Classic CaTz 8 is a local live band playing classic rock, country, blues, and oldies." },
     { date: "2026-12-13",
-      title: "Post Closes @ 5:00 PM",
+      title: "Post Closes @ 5PM",
       image: "images/post-closes-5-00-pm-2026-12-04.jpg",
       body: "Post will be Closing @ 5:00 PM" },
     { date: "2026-12-13",
@@ -158,7 +158,11 @@ window.SITE = {
       signup: "bar-manager",
       signupBy: "2026-12-01",
       signupKids: true,
-      kidsMaxAge: "12" }
+      kidsMaxAge: "12" },
+    { date: "2026-12-20",
+      title: "Post Closes @ 5PM",
+      image: "images/post-closes-5pm-2026-12-04.jpg",
+      body: "Post will be Closing @ 5PM" }
   ],
 
   // Recurring meetings. week = which Tuesday etc. of the month (1-4), weekday 0-6.
