@@ -129,8 +129,11 @@ window.SITE = {
   // "link" is optional and adds a "Learn more" link.
   announcements: [
     { title: "Children's Christmas Party",
-      body: "Sun Dec. 13,2026 11am - 1pm Sign-up by Tues Dec. 1st\nSanta, Gifts, and Treats await the Kids",
-      link: "signup.html?event=2026-12-13-children-s-christmas-party" }
+      body: "Sun Dec. 13th 11am - 1pm\nSign-up by Tues Dec. 1st\nSanta, Gifts, and Treats await the Kids",
+      link: "signup.html?event=2026-12-13-children-s-christmas-party" },
+    { title: "Post Closes @ 5PM", body: "Sun Dec. 13th Post will be Closing at 5PM" },
+    { title: "Post Closes @ 5PM", body: "Sun Dec. 20th Post will be Closing at 5PM" },
+    { title: "Post Will Be Closed", body: "Post will be Closed For Christmas" }
   ],
 
   // One-time events. Dates are "YYYY-MM-DD". Past events hide automatically.
