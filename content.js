@@ -183,6 +183,7 @@ window.SITE = {
       body: "Post will be Closing @ 5PM" },
     { date: "2026-12-24",
       title: "Post Closes @ 6PM",
+      drawingChange: "Daily & Dollar Daily 5:00 PM",
       image: "images/post-closes-6pm-2026-12-04.jpg",
       body: "Post will be Closing @ 6PM" },
     { date: "2026-12-25",
