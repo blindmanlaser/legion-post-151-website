@@ -51,6 +51,8 @@
   const noDrawings = S.events.filter((e) => e.noDrawing && e.date).map((e) => ({ date: e.date, reason: e.title, d: parseDate(e.date) }))
     .filter((c) => c.d >= startOfToday).sort((a, b) => a.d - b.d);
   const noDrawOn = (d) => noDrawings.filter((c) => c.date === ymd(d));
+  const drawChanges = S.events.filter((e) => e.drawingChange && e.date);
+  const changeOn = (d) => drawChanges.filter((e) => e.date === ymd(d));
   const drawLines = (r) => [r.daily && ["Daily & Dollar Daily", r.daily], r.weekly && ["Weekly", r.weekly]].filter(Boolean);
 
   // Next date for each recurring "Nth weekday of the month" meeting
@@ -120,6 +122,8 @@
       el.innerHTML = `<strong class="kitchen-closed-text">No Drawing Today</strong>${why ? `<span class="fine card-note">${esc(why)}</span>` : ""}`;
       return;
     }
+    const ch = changeOn(now);
+    if (ch.length) { el.innerHTML = `<strong>${esc(ch.map((e) => e.drawingChange).join(" · "))}</strong><span class="fine card-note">Changed today: ${esc(ch.map((e) => e.title).join(" · "))}</span>`; return; }
     el.innerHTML = lines.map(([k, t]) => `<span class="draw-line"><span>${k}</span><strong>${esc(t)}</strong></span>`).join("");
   });
   set("home-visit", (el) => {
@@ -207,6 +211,8 @@
       const d = date.getDay(), off = noDrawOn(date), r = drawFor(d), cls = d === today ? ' class="today"' : "";
       const day = `<td><strong>${DAYS[d]}</strong><span class="fine draw-date">${MONTHS[date.getMonth()]} ${date.getDate()}</span></td>`;
       if (off.length || (!r.daily && !r.weekly)) return `<tr${cls}>${day}<td colspan="2" class="kitchen-closed-text"><strong>No Drawing</strong>${off.length && closedReason(off) ? `<span class="fine draw-date">${esc(closedReason(off))}</span>` : ""}</td></tr>`;
+      const ch = changeOn(date);
+      if (ch.length) return `<tr${cls}>${day}<td colspan="2"><strong>${esc(ch.map((e) => e.drawingChange).join(" · "))}</strong><span class="fine draw-date">Time change: ${esc(ch.map((e) => e.title).join(" · "))}</span></td></tr>`;
       return `<tr${cls}>${day}<td>${r.daily ? esc(r.daily) : "—"}</td><td>${r.weekly ? esc(r.weekly) : "—"}</td></tr>`;
     }).join("");
   });
@@ -228,6 +234,7 @@
           ${e.host ? `<div class="meta">${esc(e.host)}</div>` : ""}
           ${e.kitchenClosed ? `<div class="kc-flag">Kitchen closed this day</div>` : ""}
           ${e.noDrawing ? `<div class="kc-flag">No drawing this day</div>` : ""}
+          ${e.drawingChange && !e.noDrawing ? `<div class="meta">Drawings: ${esc(e.drawingChange)}</div>` : ""}
           ${e.image ? `<img class="event-img" src="${esc(e.image)}" alt="${esc(e.title)}" loading="lazy">` : ""}
           ${e.body ? `<p>${esc(e.body)}</p>` : ""}
           ${e.tickets ? `<p class="tickets">${esc(e.tickets)}</p>` : ""}

@@ -95,6 +95,8 @@ window.buildSentinel = function (S, d, img, forEmail, wide) {
       .filter((e) => e.dt >= today && e.dt <= until).sort((a, b) => a.dt - b.dt);
     out.push(row(`${heading("Drawings")}
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px; font-size:15px;">${rows}</table>
+      ${(() => { const ch = (S.events || []).filter((e) => e.drawingChange && !e.noDrawing && e.date).map((e) => ({ ...e, dt: parseDate(e.date) })).filter((e) => e.dt >= today && e.dt <= until).sort((a, b) => a.dt - b.dt);
+        return ch.length ? `<p style="font-size:15px; line-height:1.6; margin:10px 0 0;"><strong style="color:#b22234;">Time change:</strong> ${ch.map((e) => `${DAYS[e.dt.getDay()]}, ${MONTHS[e.dt.getMonth()]} ${e.dt.getDate()}: ${esc(e.drawingChange)}`).join("; ")}</p>` : ""; })()}
       ${off.length ? `<p style="font-size:15px; line-height:1.6; margin:10px 0 0;"><strong style="color:#b22234;">No Drawing:</strong> ${off.map((e) => `${DAYS[e.dt.getDay()]}, ${MONTHS[e.dt.getMonth()]} ${e.dt.getDate()}${e.title ? ` (${esc(e.title)})` : ""}`).join("; ")}</p>` : ""}
       ${lines(d.drawings).length ? `<p style="font-size:15px; line-height:1.7; margin:10px 0 0;"><strong>Winners:</strong><br>${lines(d.drawings).map(esc).join("<br>")}</p>` : ""}`, "30px 24px 0"));
   }
