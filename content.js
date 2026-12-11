@@ -44,6 +44,19 @@ window.SITE = {
     { day: 6, item: "Dinner Special", price: "$20.00", note: "Prime Rib w/ Baked Potato, Broccoli, & Salad" }
   ],
 
+  // Club drawings, one row per day. Times only. "daily" is the Daily & Dollar Daily drawing,
+  // "weekly" is the Weekly drawing (leave "" on days without one). Leave both "" for no drawing that day.
+  // On a day with an event marked "noDrawing: true" (club closed), the site shows No Drawing.
+  drawingSchedule: [
+    { day: 0, daily: "4:00 PM", weekly: "4:15 PM" },
+    { day: 1, daily: "8:00 PM", weekly: "" },
+    { day: 2, daily: "8:00 PM", weekly: "8:15 PM" },
+    { day: 3, daily: "8:00 PM", weekly: "" },
+    { day: 4, daily: "8:00 PM", weekly: "" },
+    { day: 5, daily: "9:00 PM", weekly: "9:15 PM" },
+    { day: 6, daily: "7:00 PM", weekly: "" }
+  ],
+
   // Menu sections. Items look like:
   //   { name: "Burger", desc: "", price: "7.50", options: [{ label: "Add Cheese", price: "1.25" }] }
   // Leave price empty for items that only have options (like "with Crispy Chicken").
@@ -170,10 +183,12 @@ window.SITE = {
       body: "Post will be Closing @ 5PM" },
     { date: "2026-12-24",
       title: "Post Closes @ 6PM",
+      drawingChange: "Daily & Dollar Daily 5:00 PM",
       image: "images/post-closes-6pm-2026-12-04.jpg",
       body: "Post will be Closing @ 6PM" },
     { date: "2026-12-25",
       title: "Post Will Be Closed",
+      noDrawing: true,
       image: "images/post-will-be-closed-2026-12-04.jpg",
       body: "Post will be Closed for Christmas! Merry Christmas to All!! Happy Holidays!!" },
     { date: "2026-12-31",
@@ -349,6 +364,7 @@ window.SITE = {
     includeEvents: true,
     eventDays: "14",
     includeSpecials: true,
+    includeDrawings: true,
     kitchenNews: "",
     includeHeroes: true,
     auxNews: "",

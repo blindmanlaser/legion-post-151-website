@@ -21,15 +21,21 @@
       help: "One special per day. Today's special is highlighted on the website automatically.",
       title: (r) => ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][r.day],
       fields: [["item", "Special"], ["price", "Price (optional)"], ["note", "Note (optional)"]] },
+    { key: "drawingSchedule", label: "Drawings", type: "list", fixed: true,
+      help: "Drawing times for each day, shown on the Home page (today's times), the Events page (the whole week) and in The Sentinel. Type times like 8:00 PM. Leave Weekly empty on days without a Weekly drawing, or leave both empty for no drawing that day. When the club is closed, check \"Club closed: No Drawing this day\" on that day's event in the Events tab.",
+      title: (r) => ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][r.day],
+      fields: [["daily", "Daily & Dollar Daily time (like 8:00 PM)"], ["weekly", "Weekly time (leave empty if there's no Weekly drawing that day)"]] },
     { key: "announcements", label: "Announcements", type: "list",
       help: "Banners at the top of the Home and Events pages. Newest first.",
       blank: { title: "", body: "", link: "" },
       fields: [["title", "Headline"], ["body", "Text", "textarea"], ["link", "Link (optional, like events.html)"]] },
     { key: "events", label: "Events", type: "list", sortBy: "date",
-      help: "One-time events. Past events hide on their own, so you never have to delete them. Listed by date when you save. Check \"Kitchen closed this day\" and that day the Home and Menu pages show Kitchen Closed instead of the special, and the Menu page lists it ahead of time. Pick a mailbox under \"Online sign-up goes to\" and the event gets a Sign Up Online button; each sign-up is emailed to that mailbox.",
-      blank: { date: "", time: "", title: "", host: "", image: "", body: "", tickets: "", kitchenClosed: false, signup: "", signupBy: "", signupKids: false, kidsMaxAge: "" },
+      help: "One-time events. Past events hide on their own, so you never have to delete them. Listed by date when you save. Check \"Kitchen closed this day\" and that day the Home and Menu pages show Kitchen Closed instead of the special, and the Menu page lists it ahead of time. Check \"Club closed: No Drawing this day\" and the Home and Events pages show No Drawing for that day. Fill in \"Drawing time change this day\" when the club closes early and the drawing moves, and that text shows instead of the usual times. Pick a mailbox under \"Online sign-up goes to\" and the event gets a Sign Up Online button; each sign-up is emailed to that mailbox.",
+      blank: { date: "", time: "", title: "", host: "", image: "", body: "", tickets: "", kitchenClosed: false, noDrawing: false, drawingChange: "", signup: "", signupBy: "", signupKids: false, kidsMaxAge: "" },
       fields: [["date", "Date", "date"], ["time", "Time (like 7:00 pm)"], ["title", "Event name"], ["host", "Hosted by (optional)"],
         ["kitchenClosed", "Kitchen closed this day (shows on the Home and Menu pages)", "check"],
+        ["noDrawing", "Club closed: No Drawing this day (shows on the Home and Events pages)", "check"],
+        ["drawingChange", "Drawing time change this day (optional, like Daily & Dollar Daily 5:30 PM; replaces the usual times)"],
         ["body", "Description", "textarea"], ["tickets", "Tickets / how to sign up (optional)"],
         ["signup", "Online sign-up goes to", "select", SIGNUP_OPTIONS],
         ["signupBy", "Sign-ups must be in by (optional; the button disappears after this day)", "date"],
@@ -78,7 +84,7 @@
         ["spotlightTitle", "Spotlight headline (optional)"], ["spotlightBody", "Spotlight text", "textarea"],
         ["includeHours", "Include hours and meeting dates", "check"], ["includeEvents", "Include upcoming events from the Events tab", "check"],
         ["eventDays", "How many days ahead to list events (like 14)"],
-        ["includeSpecials", "Include the daily specials", "check"], ["kitchenNews", "Canteen & kitchen news: new items, drink specials (optional)", "textarea"],
+        ["includeSpecials", "Include the daily specials", "check"], ["includeDrawings", "Include the drawings schedule", "check"], ["kitchenNews", "Canteen & kitchen news: new items, drink specials (optional)", "textarea"],
         ["includeHeroes", "Include the Hometown Hero flags ad", "check"],
         ["auxNews", "Auxiliary Corner (optional)", "textarea"], ["sonsNews", "Sons of the Legion news (optional)", "textarea"],
         ["communityTitle", "Community & charity headline (optional)"], ["communityBody", "Community & charity story", "textarea"],
@@ -166,7 +172,7 @@
       "    " + k + ": " + (Array.isArray(x) ? "[\n" + x.map((y) => "      " + inline(y)).join(",\n") + "\n    ]" : inline(x))).join(",\n") + "\n  }";
   }
   // Drop empty optional fields so content.js stays tidy (specials keep all their fields).
-  const tidy = (key, v) => Array.isArray(v) && key !== "specials"
+  const tidy = (key, v) => Array.isArray(v) && key !== "specials" && key !== "drawingSchedule"
     ? v.map((r) => (r && typeof r === "object" ? Object.fromEntries(Object.entries(r).filter(([, x]) => x !== "" && x !== false)) : r))
     : v;
 

@@ -84,6 +84,23 @@ window.buildSentinel = function (S, d, img, forEmail, wide) {
       ${paras(d.kitchenNews)}`, "30px 24px 0"));
   }
 
+  if (d.includeDrawings) {
+    const sched = S.drawingSchedule || [];
+    const rows = [1, 2, 3, 4, 5, 6, 0].map((n) => sched.find((r) => r.day === n) || { day: n }).map((r) =>
+      `<tr><td style="padding:7px 0; border-bottom:1px dotted #d8d2c2; width:120px;"><strong>${DAYS[r.day]}</strong></td><td style="padding:7px 0; border-bottom:1px dotted #d8d2c2;">${r.daily || r.weekly
+        ? [r.daily && `Daily &amp; Dollar Daily <span style="color:#b22234; font-weight:bold;">${esc(r.daily)}</span>`, r.weekly && `Weekly <span style="color:#b22234; font-weight:bold;">${esc(r.weekly)}</span>`].filter(Boolean).join(" &middot; ")
+        : `<span style="color:#b22234; font-weight:bold;">No Drawing</span>`}</td></tr>`).join("");
+    const days = Number(d.eventDays) || 60, until = new Date(today.getTime() + days * 864e5);
+    const off = (S.events || []).filter((e) => e.noDrawing && e.date).map((e) => ({ ...e, dt: parseDate(e.date) }))
+      .filter((e) => e.dt >= today && e.dt <= until).sort((a, b) => a.dt - b.dt);
+    out.push(row(`${heading("Drawings")}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px; font-size:15px;">${rows}</table>
+      ${(() => { const ch = (S.events || []).filter((e) => e.drawingChange && !e.noDrawing && e.date).map((e) => ({ ...e, dt: parseDate(e.date) })).filter((e) => e.dt >= today && e.dt <= until).sort((a, b) => a.dt - b.dt);
+        return ch.length ? `<p style="font-size:15px; line-height:1.6; margin:10px 0 0;"><strong style="color:#b22234;">Time change:</strong> ${ch.map((e) => `${DAYS[e.dt.getDay()]}, ${MONTHS[e.dt.getMonth()]} ${e.dt.getDate()}: ${esc(e.drawingChange)}`).join("; ")}</p>` : ""; })()}
+      ${off.length ? `<p style="font-size:15px; line-height:1.6; margin:10px 0 0;"><strong style="color:#b22234;">No Drawing:</strong> ${off.map((e) => `${DAYS[e.dt.getDay()]}, ${MONTHS[e.dt.getMonth()]} ${e.dt.getDate()}${e.title ? ` (${esc(e.title)})` : ""}`).join("; ")}</p>` : ""}
+      ${lines(d.drawings).length ? `<p style="font-size:15px; line-height:1.7; margin:10px 0 0;"><strong>Winners:</strong><br>${lines(d.drawings).map(esc).join("<br>")}</p>` : ""}`, "30px 24px 0"));
+  }
+
   if (d.includeHeroes) out.push(row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f7f4ec; border-top:4px solid #0a2240;"><tr>
     <td width="170" valign="top" style="padding:16px 0 16px 16px; width:170px;"><img src="${img("images/hometown-hero-flags.jpg")}" width="150" alt="Hometown Hero flags" style="display:block; width:150px; height:auto; border:0; border-radius:4px;"></td>
     <td valign="top" style="padding:16px 18px;"><div style="font-size:18px; font-weight:bold; color:#0a2240;">Hometown Hero Flags</div>
@@ -104,7 +121,7 @@ window.buildSentinel = function (S, d, img, forEmail, wide) {
 
   if (d.newMembers) out.push(row(`${small("Welcome, New Members")}<p style="font-size:15px; line-height:1.6; margin:6px 0 0;">${esc(d.newMembers)} Thank you for joining our Legion family!</p>`, "24px 24px 0"));
 
-  if (lines(d.drawings).length) out.push(row(`${small("Drawings & Winners")}<p style="font-size:15px; line-height:1.7; margin:6px 0 0;">${lines(d.drawings).map(esc).join("<br>")}</p>`, "24px 24px 0"));
+  if (!d.includeDrawings && lines(d.drawings).length) out.push(row(`${small("Drawings & Winners")}<p style="font-size:15px; line-height:1.7; margin:6px 0 0;">${lines(d.drawings).map(esc).join("<br>")}</p>`, "24px 24px 0"));
 
   if (lines(d.taps).length) out.push(row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0a2240; border-radius:6px;"><tr><td align="center" style="padding:20px; color:#ffffff;">
     <div style="font-family:Georgia, serif; font-size:22px; color:#c9a227; letter-spacing:2px;">TAPS</div>

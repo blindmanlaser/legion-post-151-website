@@ -46,6 +46,15 @@
   const closedToday = closedOn(now);
   const fmtDay = (d) => `${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}`;
 
+  // Club drawings. Days with an event marked "Club closed: No Drawing" show No Drawing.
+  const drawFor = (d) => (S.drawingSchedule || []).find((x) => x.day === d) || {};
+  const noDrawings = S.events.filter((e) => e.noDrawing && e.date).map((e) => ({ date: e.date, reason: e.title, d: parseDate(e.date) }))
+    .filter((c) => c.d >= startOfToday).sort((a, b) => a.d - b.d);
+  const noDrawOn = (d) => noDrawings.filter((c) => c.date === ymd(d));
+  const drawChanges = S.events.filter((e) => e.drawingChange && e.date);
+  const changeOn = (d) => drawChanges.filter((e) => e.date === ymd(d));
+  const drawLines = (r) => [r.daily && ["Daily & Dollar Daily", r.daily], r.weekly && ["Weekly", r.weekly]].filter(Boolean);
+
   // Next date for each recurring "Nth weekday of the month" meeting
   const nthWeekday = (y, m, week, wd) => { const first = new Date(y, m, 1); return new Date(y, m, 1 + ((wd - first.getDay() + 7) % 7) + (week - 1) * 7); };
   const meetings = S.meetings.map((mt) => {
@@ -105,6 +114,17 @@
     const next = [...upcoming.map((e) => ({ d: e.d, title: e.title, time: e.time })),
                   ...meetings.map((m) => ({ d: m.d, title: m.group, time: m.time }))].sort((a, b) => a.d - b.d)[0];
     el.innerHTML = next ? `<strong>${esc(next.title)}</strong><br>${DAYS[next.d.getDay()]}, ${MONTHS[next.d.getMonth()]} ${next.d.getDate()}${next.time ? ` · ${esc(next.time)}` : ""}` : "Check back soon.";
+  });
+  set("home-drawings", (el) => {
+    const off = noDrawOn(now), lines = drawLines(drawFor(today));
+    if (off.length || !lines.length) {
+      const why = closedReason(off);
+      el.innerHTML = `<strong class="kitchen-closed-text">No Drawing Today</strong>${why ? `<span class="fine card-note">${esc(why)}</span>` : ""}`;
+      return;
+    }
+    const ch = changeOn(now);
+    if (ch.length) { el.innerHTML = `<strong>${esc(ch.map((e) => e.drawingChange).join(" · "))}</strong><span class="fine card-note">Changed today: ${esc(ch.map((e) => e.title).join(" · "))}</span>`; return; }
+    el.innerHTML = lines.map(([k, t]) => `<span class="draw-line"><span>${k}</span><strong>${esc(t)}</strong></span>`).join("");
   });
   set("home-visit", (el) => {
     el.innerHTML = `<strong>Today: ${hoursText(hoursFor(today))}</strong><br>${esc(S.address)}`;
@@ -183,6 +203,28 @@
       </div>`).join("");
   });
 
+  // Weekly drawings schedule (Events page): this week's dates, closed days show No Drawing
+  set("drawing-table", (el) => {
+    // Starts with today, so each row's date is the next time that day comes around
+    el.innerHTML = [0, 1, 2, 3, 4, 5, 6].map((i) => {
+      const date = new Date(startOfToday); date.setDate(date.getDate() + i);
+      const d = date.getDay(), off = noDrawOn(date), r = drawFor(d), cls = d === today ? ' class="today"' : "";
+      const day = `<td><strong>${DAYS[d]}</strong><span class="fine draw-date">${MONTHS[date.getMonth()]} ${date.getDate()}</span></td>`;
+      if (off.length || (!r.daily && !r.weekly)) return `<tr${cls}>${day}<td colspan="2" class="kitchen-closed-text"><strong>No Drawing</strong>${off.length && closedReason(off) ? `<span class="fine draw-date">${esc(closedReason(off))}</span>` : ""}</td></tr>`;
+      const ch = changeOn(date);
+      if (ch.length) return `<tr${cls}>${day}<td colspan="2"><strong>${esc(ch.map((e) => e.drawingChange).join(" · "))}</strong><span class="fine draw-date">Time change: ${esc(ch.map((e) => e.title).join(" · "))}</span></td></tr>`;
+      return `<tr${cls}>${day}<td>${r.daily ? esc(r.daily) : "—"}</td><td>${r.weekly ? esc(r.weekly) : "—"}</td></tr>`;
+    }).join("");
+  });
+  set("drawing-closures", (el) => {
+    const weekEnd = new Date(startOfToday.getTime() + 7 * 864e5);
+    const later = noDrawings.filter((c) => c.d >= weekEnd && c.d - startOfToday < 60 * 864e5);
+    if (!later.length) return;
+    el.hidden = false;
+    el.innerHTML = `<strong>No Drawing coming up</strong><ul>${later.map((c) =>
+      `<li><span class="kc-date">${fmtDay(c.d)}</span>${c.reason ? ` · ${esc(c.reason)}` : ""}</li>`).join("")}</ul>`;
+  });
+
   // Events + meetings
   set("event-list", (el) => {
     el.innerHTML = upcoming.length
@@ -191,6 +233,8 @@
           <div class="meta">${DAYS[e.d.getDay()]}, ${MONTHS[e.d.getMonth()]} ${e.d.getDate()}${e.time ? " · " + esc(e.time) : ""}</div>
           ${e.host ? `<div class="meta">${esc(e.host)}</div>` : ""}
           ${e.kitchenClosed ? `<div class="kc-flag">Kitchen closed this day</div>` : ""}
+          ${e.noDrawing ? `<div class="kc-flag">No drawing this day</div>` : ""}
+          ${e.drawingChange && !e.noDrawing ? `<div class="meta">Drawings: ${esc(e.drawingChange)}</div>` : ""}
           ${e.image ? `<img class="event-img" src="${esc(e.image)}" alt="${esc(e.title)}" loading="lazy">` : ""}
           ${e.body ? `<p>${esc(e.body)}</p>` : ""}
           ${e.tickets ? `<p class="tickets">${esc(e.tickets)}</p>` : ""}
