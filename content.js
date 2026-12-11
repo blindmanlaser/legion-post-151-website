@@ -128,7 +128,6 @@ window.SITE = {
   // Announcements show at the top of the Home and Events pages. Newest first.
   // "link" is optional and adds a "Learn more" link.
   announcements: [
-    { title: "Hair Nation", body: "Sat Dec. 5th - Hair Nation will be at the Post", link: "events.html" },
     { title: "Classic CaTz 8", body: "The Classic CaTz 8 will be at the Post", link: "events.html" },
     { title: "Children's Christmas Party",
       body: "Sun Dec. 13th 11am - 1pm\nSign-up by Tues Dec. 1st\nSanta, Gifts, and Treats await the Kids",
