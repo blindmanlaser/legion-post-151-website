@@ -481,6 +481,25 @@
       : '<li class="placeholder">The first new issue is coming soon. Sign up above to get it by email.</li>';
   });
 
+  // Past Commanders: brass plates like the plaques at the Post, one group each for the Legion, Sons and Auxiliary.
+  // The Sons group only shows once it has a name.
+  set("past-commanders", (el) => {
+    const groups = [
+      { id: "legion", short: "Legion Commanders", emblem: "legion", title: "American Legion Post 151", sub: "Past Commanders", list: S.pastCommanders || [], current: ["officers", "Commander"] },
+      { id: "sons", short: "Sons Commanders", emblem: "sons", title: "Sons of the American Legion", sub: "Past Commanders", list: S.pastSonsCommanders || [], current: ["sonsOfficers", "Commander"], hideEmpty: true },
+      { id: "auxiliary", short: "Auxiliary Presidents", emblem: "auxiliary", title: "American Legion Auxiliary", sub: "Past Presidents", list: S.pastAuxPresidents || [], current: ["auxiliaryOfficers", "President"] }
+    ].filter((g) => g.list.length || !g.hideEmpty);
+    const now = (g) => ((S[g.current[0]] || []).find((o) => o.title === g.current[1] && o.name && !/^vacant$/i.test(o.name)) || {}).name;
+    el.innerHTML = groups.map((g) => `<section class="pc-group" id="${g.id}">
+        <div class="pc-head" data-emblem="${g.emblem}"><h2>${esc(g.title)}</h2><p>${esc(g.sub)}</p></div>
+        ${g.list.length ? `<ol class="pc-plates">${g.list.map((c) => `<li><strong>${esc(c.name)}</strong><span>${esc(c.years)}</span></li>`).join("")}</ol>`
+          : '<p class="placeholder">This list is being gathered and will be posted soon.</p>'}
+        ${now(g) ? `<p class="pc-now">Today: <strong>${esc(now(g))}</strong>, ${esc(g.current[1])}. <a href="about.html">Meet our officers</a></p>` : ""}
+      </section>`).join("");
+    const jump = $("pc-jump");
+    if (jump && groups.length > 1) jump.innerHTML = "Jump to: " + groups.map((g) => `<a href="#${g.id}">${esc(g.short)}</a>`).join(" · ");
+  });
+
   // In Memoriam
   set("memoriam", (el) => {
     const list = S.inMemoriam || [];

@@ -53,6 +53,14 @@
       title: (r) => [r.title, r.name].filter(Boolean).join(" · ") || "New officer",
       blank: { title: "", name: "" },
       fields: [["title", "Position (like Commander)"], ["name", "Name"]] })),
+    ...[["pastCommanders", "Past Commanders", "Legion Past Commanders"], ["pastSonsCommanders", "Sons Past Commanders", "Sons of the American Legion Past Commanders"],
+      ["pastAuxPresidents", "Auxiliary Past Presidents", "Auxiliary Past Presidents"]].map(([key, label, group]) => ({
+      key, label, type: "list", sortBy: "years",
+      help: `${group} on the Past Commanders page. Listed oldest first by years when you save, so a new name can be added anywhere. Type the years like 1985 or 1985-86. To change the order of two people with the same year, use Move up and Move down. A row marked "check" has a note about something that was hard to read on the plaque; once you've confirmed it, empty the note box.` +
+        (key === "pastSonsCommanders" ? " The Sons section shows on the page once a name is added here." : ""),
+      title: (r) => [r.years, r.name].filter(Boolean).join(" · ") + (r.check ? "  (check)" : "") || "New name",
+      blank: { years: "", name: "", check: "" },
+      fields: [["years", "Years (like 1985 or 1985-86)"], ["name", "Name"], ["check", "Note to double-check (never shown on the website; empty it once confirmed)"]] })),
     { key: "history", label: "Post History", type: "list", sortBy: "year",
       help: "The Post History page. Each row is one moment in the Post's story, listed by year when you save. Leave the year empty for an introduction paragraph at the top.",
       title: (r) => [r.year, r.title].filter(Boolean).join(" · ") || "Introduction",
