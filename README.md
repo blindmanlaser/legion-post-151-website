@@ -17,6 +17,7 @@ It's a plain static site (HTML, CSS and JavaScript, with no build step), so it c
 - `gallery.html`: Photo gallery (photos in `images/gallery/`, listed in `gallery` in content.js)
 - `sentinel.html`: The Sentinel newsletter. Email sign-up (handled by `subscribe.php`) and past issues (PDFs in `downloads/`, listed in `sentinel` in content.js)
 - `in-memoriam.html`: Members who have passed (from `inMemoriam` in content.js)
+- `past-commanders.html`: Past Commanders of the Post and Past Presidents of the Auxiliary, shown as brass plates like the plaques at the Post (from `pastCommanders`, `pastSonsCommanders` and `pastAuxPresidents` in content.js). The Sons section appears once it has a name
 - `contact.html`: Visit Us (address, hours, map) and the "Send Us a Message" form, handled by `contact.php`. Link to `contact.html?topic=hall#contact-form` to preselect a topic (keys: general, hall, legion, sons, auxiliary, aux-other, sons-other, heroes).
 
 The header and footer are repeated in each page, so if you add a page, add it to the nav in every page.
@@ -33,6 +34,7 @@ All week-to-week content lives in **`content.js`**:
 - `events`: one-time events, with an optional image from `images/` (past events hide automatically)
 - `meetings`: recurring monthly meetings (the next date is calculated automatically)
 - `officers`, `sonsOfficers`, `auxiliaryOfficers`: the three officer lists on the About page
+- `pastCommanders`, `pastSonsCommanders`, `pastAuxPresidents`: the Past Commanders page. `check` is an editing note that never shows on the site
 - `heroBanners`: banners on the Hero Banner Map. `spot` is the pole's "latitude, longitude"
 - `membership`, `hallRental`, `gallery`, `sentinel`, `inMemoriam`: the pages above
 - `email`, `facebook`
@@ -41,7 +43,7 @@ Edit the file on GitHub, commit, and the live site updates within a minute or tw
 
 ### Site editor (no coding)
 
-`admin.html` (not linked from the site, and hidden from search engines) is a point-and-click editor for the daily specials, announcements, events, banner map, In Memoriam, photo gallery, Sentinel PDFs, hall rental details and membership dues. It signs in with a GitHub fine-grained token that only has **Contents: Read and write** on this repository (the sign-in page has the steps). Each save is one commit to `content.js` plus any uploaded photos or PDFs, so it goes live the same way as an edit on GitHub. Photos are shrunk to 1600 px before upload. Only the parts you changed are rewritten; comments and everything else in `content.js` stay as they are.
+`admin.html` (not linked from the site, and hidden from search engines) is a point-and-click editor for the daily specials, announcements, events, banner map, In Memoriam, past commanders, photo gallery, Sentinel PDFs, hall rental details and membership dues. It signs in with a GitHub fine-grained token that only has **Contents: Read and write** on this repository (the sign-in page has the steps). Each save is one commit to `content.js` plus any uploaded photos or PDFs, so it goes live the same way as an edit on GitHub. Photos are shrunk to 1600 px before upload. Only the parts you changed are rewritten; comments and everything else in `content.js` stay as they are.
 
 ## Hosting
 
