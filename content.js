@@ -39,9 +39,9 @@ window.SITE = {
     { day: 1, item: "Burger Monday", price: "", note: "See Bar for Mondays Specials" },
     { day: 2, item: "Taco Tuesday", price: "", note: "" },
     { day: 3, item: "Wing Night", price: "$0.60 wings", note: "Dine-In Only" },
-    { day: 4, item: "Pizza & Stromboli Night", price: "", note: "4 – 7 pm, until sold out" },
-    { day: 5, item: "Dinner Special", price: "$13.00", note: "Fried Cod w/ Mac & Cheese & Salad" },
-    { day: 6, item: "Dinner Special", price: "$20.00", note: "StockYard Sirloin Steak w/ Baby Potatoes, Green Beans, & Salad" }
+    { day: 4, item: "Pizza & Stromboli Night", price: "", note: "Closed" },
+    { day: 5, item: "Dinner Special", price: "", note: "Closed" },
+    { day: 6, item: "Dinner Special", price: "$18.00", note: "Half Rack BBQ Ribs w/ Mac & Cheese, Corn, & Salad" }
   ],
 
   // Club drawings, one row per day. Times only. "daily" is the Daily & Dollar Daily drawing,
