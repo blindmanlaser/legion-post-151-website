@@ -141,6 +141,7 @@ window.SITE = {
   // Announcements show at the top of the Home and Events pages. Newest first.
   // "link" is optional and adds a "Learn more" link.
   announcements: [
+    { title: "Kitchen Closed", body: "Kitchen Will Be CLOSED December 24th and 25th. Merry Christmas and Happy New Year!!!!!" },
     { title: "Post Will Be Closed", body: "Post will be Closed For Christmas" }
   ],
 
