@@ -141,12 +141,6 @@ window.SITE = {
   // Announcements show at the top of the Home and Events pages. Newest first.
   // "link" is optional and adds a "Learn more" link.
   announcements: [
-    { title: "Classic CaTz 8", body: "The Classic CaTz 8 will be at the Post", link: "events.html" },
-    { title: "Children's Christmas Party",
-      body: "Sun Dec. 13th 11am - 1pm\nSign-up by Tues Dec. 1st\nSanta, Gifts, and Treats await the Kids",
-      link: "signup.html?event=2026-12-13-children-s-christmas-party" },
-    { title: "Post Closes @ 5PM", body: "Sun Dec. 13th Post will be Closing at 5PM" },
-    { title: "Post Closes @ 5PM", body: "Sun Dec. 20th Post will be Closing at 5PM" },
     { title: "Post Will Be Closed", body: "Post will be Closed For Christmas" }
   ],
 
