@@ -141,6 +141,8 @@ window.SITE = {
   // Announcements show at the top of the Home and Events pages. Newest first.
   // "link" is optional and adds a "Learn more" link.
   announcements: [
+    { title: "NEW YEAR'S EVE PARTY",
+      body: "The Light of Day Band will be playing from 8pm - Midnight! Come watch the Ball drop and enjoy some fun and great food! HAPPY NEW YEAR!" },
     { title: "Kitchen Closed", body: "Kitchen Will Be CLOSED January 1st. Happy New Year!!!!!" }
   ],
 
