@@ -41,7 +41,7 @@ window.SITE = {
     { day: 3, item: "Wing Night", price: "$0.60 wings", note: "Dine-In Only" },
     { day: 4, item: "Pizza & Stromboli Night", price: "", note: "Closed" },
     { day: 5, item: "Dinner Special", price: "", note: "Closed" },
-    { day: 6, item: "Dinner Special", price: "$18.00", note: "Half Rack BBQ Ribs w/ Mac & Cheese, Corn, & Salad" }
+    { day: 6, item: "Dinner Special", price: "$20.00", note: "StockYard Sirloin Steak w/ Baked Potato, Green Beans, & Salad" }
   ],
 
   // Club drawings, one row per day. Times only. "daily" is the Daily & Dollar Daily drawing,
