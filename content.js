@@ -39,8 +39,8 @@ window.SITE = {
     { day: 1, item: "Burger Monday", price: "", note: "See Bar for Mondays Specials" },
     { day: 2, item: "Taco Tuesday", price: "", note: "" },
     { day: 3, item: "Wing Night", price: "$0.60 wings", note: "Dine-In Only" },
-    { day: 4, item: "Pizza & Stromboli Night", price: "", note: "Closed" },
-    { day: 5, item: "Dinner Special", price: "", note: "Closed" },
+    { day: 4, item: "Pizza & Stromboli Night", price: "", note: "" },
+    { day: 5, item: "Dinner Special", price: "", note: "Kitchen Closed" },
     { day: 6, item: "Dinner Special", price: "$20.00", note: "StockYard Sirloin Steak w/ Baked Potato, Green Beans, & Salad" }
   ],
 
