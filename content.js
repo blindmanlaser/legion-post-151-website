@@ -310,14 +310,14 @@ window.SITE = {
 
   // Draft of the next Sentinel, written in the site editor's "Write The Sentinel" tab.
   sentinelDraft: {
-    issue: "November 2, 2026",
+    issue: "January 3rd, 2027 ",
     preheader: "Legion Post 151: The Sentinel",
     coverImage: "",
     coverCaption: "Halloween Party",
-    commanderMessage: "I would like to Thank everyone for their help with the Halloween Decorating.",
+    commanderMessage: "Last year was a great year for Post 151, The new year will be a better year for Post 151.\n\nNew and Exciting things are happening in 2027!\n\nPost 151 wishes everyone a Wonderful and Happy New Year!!!",
     commanderSign: "Kirk Jennings, Commander, Cowle Post 151",
-    spotlightTitle: "The Halloween Party!!",
-    spotlightBody: "The Halloween Party and The Band \"Big in Japan\" was a great time!!\nThank you to all the People that helped make this a true success.\nThank you to the Bartenders and Staff for making it a fun time for everyone.",
+    spotlightTitle: "The New Year's Eve Party",
+    spotlightBody: "The New Year's Eve Party and The Band \"Light of Day\" was a great time!!\nThank you to all the People that helped make this a true success.\nThank you to the Bartenders and Staff for making it a fun time for everyone.\nIf you haven't been to a Band Night at the Legion you don't know what you are missing.",
     includeHours: true,
     includeEvents: true,
     eventDays: "14",
